@@ -1,0 +1,26 @@
+{% extends "timetable/base.html" %}
+{% block title %}{{ title }} · School Timetable{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h2 mb-0">{{ title }}</h1>
+  <a class="btn btn-primary" href="{% url 'entity-add' entity %}">Add {{ singular }}</a>
+</div>
+<div class="card"><div class="table-responsive">
+  <table class="table table-striped align-middle mb-0">
+    <thead><tr><th>Details</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+      {% for object in objects %}
+      <tr>
+        <td>{{ object }}</td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'entity-edit' entity object.pk %}">Edit</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'entity-delete' entity object.pk %}">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="2" class="text-center text-secondary py-4">No {{ title|lower }} have been added.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

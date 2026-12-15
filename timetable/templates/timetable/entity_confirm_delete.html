@@ -1,0 +1,15 @@
+{% extends "timetable/base.html" %}
+{% block title %}Delete · School Timetable{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6">
+  <div class="card border-danger"><div class="card-body">
+    <h1 class="h3">Delete item?</h1>
+    <p>Delete <strong>{{ object }}</strong> from {{ title }}? Related timetable slots or reminders may also be deleted.</p>
+    <form method="post" onsubmit="return confirm('Delete this item? This may also remove related timetable data.');">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Delete</button>
+      <a class="btn btn-outline-secondary" href="{% url 'entity-list' entity %}">Cancel</a>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "timetable/base.html" %}
+{% block title %}Today's schedule · School Timetable{% endblock %}
+{% block content %}
+<h1 class="h2">Today's schedule</h1>
+<p class="text-secondary">{{ today|date:"l, F j, Y" }} · {{ teacher.name }}</p>
+<div class="card"><div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Time</th><th>Class</th><th>Subject</th></tr></thead>
+    <tbody>
+      {% for slot in slots %}
+      <tr><td class="text-nowrap">{{ slot.start_time|time:"H:i" }}–{{ slot.end_time|time:"H:i" }}</td><td>{{ slot.school_class }}</td><td>{{ slot.subject }}</td></tr>
+      {% empty %}<tr><td colspan="3" class="text-center text-secondary py-4">You have no scheduled periods today.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+<a class="btn btn-outline-primary mt-3" href="{% url 'teacher-weekly' %}">View full week</a>
+{% endblock %}

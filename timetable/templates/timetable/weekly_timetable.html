@@ -1,0 +1,44 @@
+{% extends "timetable/base.html" %}
+{% block title %}Weekly timetable · School Timetable{% endblock %}
+{% block content %}
+<h1 class="h2 mb-3">Weekly timetable</h1>
+<form method="get" class="card card-body mb-3">
+  <div class="row g-2 align-items-end">
+    <div class="col-sm-6 col-lg-3"><label class="form-label" for="class">Class</label>
+      <select class="form-select" name="class" id="class"><option value="">All classes</option>
+        {% for item in classes %}<option value="{{ item.pk }}" {% if filters.class_id == item.pk|stringformat:"s" %}selected{% endif %}>{{ item }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-6 col-lg-3"><label class="form-label" for="teacher">Teacher</label>
+      <select class="form-select" name="teacher" id="teacher"><option value="">All teachers</option>
+        {% for item in teachers %}<option value="{{ item.pk }}" {% if filters.teacher_id == item.pk|stringformat:"s" %}selected{% endif %}>{{ item }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-6 col-lg-2"><label class="form-label" for="subject">Subject</label>
+      <select class="form-select" name="subject" id="subject"><option value="">All subjects</option>
+        {% for item in subjects %}<option value="{{ item.pk }}" {% if filters.subject_id == item.pk|stringformat:"s" %}selected{% endif %}>{{ item }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-6 col-lg-2"><label class="form-label" for="weekday">Weekday</label>
+      <select class="form-select" name="weekday" id="weekday"><option value="">All days</option>
+        {% for value, label in weekdays %}<option value="{{ value }}" {% if filters.weekday == value|stringformat:"s" %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-lg-2 d-flex gap-2"><button class="btn btn-primary" type="submit">Filter</button><a class="btn btn-outline-secondary" href="{% url 'weekly-timetable' %}">Clear</a></div>
+  </div>
+</form>
+<div class="card"><div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Day</th><th>Time</th><th>Class</th><th>Subject</th><th>Teacher</th></tr></thead>
+    <tbody>
+      {% for slot in slots %}
+      <tr>
+        <td>{{ slot.get_weekday_display }}</td>
+        <td class="text-nowrap">{{ slot.start_time|time:"H:i" }}–{{ slot.end_time|time:"H:i" }}</td>
+        <td>{{ slot.school_class }}</td><td>{{ slot.subject }}</td><td>{{ slot.teacher }}</td>
+      </tr>
+      {% empty %}<tr><td colspan="5" class="text-center text-secondary py-4">No timetable periods match these filters.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

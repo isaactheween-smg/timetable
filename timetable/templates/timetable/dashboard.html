@@ -1,0 +1,27 @@
+{% extends "timetable/base.html" %}
+{% block title %}Admin dashboard · School Timetable{% endblock %}
+{% block content %}
+<h1 class="h2 mb-4">Admin dashboard</h1>
+<div class="row g-3 mb-4">
+  {% for label, value in metrics %}
+  <div class="col-6 col-lg">
+    <div class="card h-100"><div class="card-body">
+      <div class="text-secondary">{{ label }}</div><div class="display-6">{{ value }}</div>
+    </div></div>
+  </div>
+  {% endfor %}
+  <div class="col-6 col-lg"><div class="card h-100 border-warning"><div class="card-body">
+    <div class="text-secondary">Detected clashes</div><div class="display-6">{{ clash_count }}</div>
+  </div></div></div>
+</div>
+<div class="card"><div class="card-body">
+  <h2 class="h5">Manage school data</h2>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-primary" href="{% url 'entity-list' 'teachers' %}">Teachers</a>
+    <a class="btn btn-outline-primary" href="{% url 'entity-list' 'classes' %}">Classes</a>
+    <a class="btn btn-outline-primary" href="{% url 'entity-list' 'subjects' %}">Subjects</a>
+    <a class="btn btn-outline-primary" href="{% url 'entity-list' 'slots' %}">Timetable slots</a>
+    <a class="btn btn-primary" href="{% url 'weekly-timetable' %}">View weekly timetable</a>
+  </div>
+</div></div>
+{% endblock %}
