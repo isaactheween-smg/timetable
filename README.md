@@ -60,6 +60,37 @@ release step, serve static assets with the deployment platform, and use
 HTTPS with secure cookie settings at the proxy/hosting layer. Before going
 live, run `python manage.py check --deploy`.
 
+## Deploying to Vercel
+
+Vercel detects this Django project from `manage.py` and uses its WSGI
+application. Connect the GitHub repository to Vercel and set these environment
+variables in the project settings for Production (and Preview if needed):
+
+- `DJANGO_SECRET_KEY`: a unique, randomly generated secret.
+- `DJANGO_DEBUG`: `false`.
+- `DATABASE_URL`: the connection URL for a persistent PostgreSQL database.
+- `DJANGO_ALLOWED_HOSTS`: your production hostname, such as
+  `my-timetable.vercel.app`, and any custom domain, comma-separated.
+
+Vercel provides `VERCEL_URL` for each deployment, which is also accepted as an
+allowed host. Do not use SQLite for production: Vercel function filesystems are
+ephemeral, so database changes would not persist between deployments or
+instances. Vercel collects Django static files during the build and serves them
+from its CDN.
+
+After setting the production database URL in your local PowerShell session,
+initialize it and create the first administrator:
+
+```powershell
+$env:DATABASE_URL = "your-production-postgresql-connection-url"
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+Keep the connection URL private and do not save it in source control. Then
+deploy from the Vercel dashboard or run `vercel` from the project directory.
+Check the deployment logs if the build or first request fails.
+
 ## Timetable and clash rules
 
 - Weekdays are Monday through Sunday. A period's end must be later than its
